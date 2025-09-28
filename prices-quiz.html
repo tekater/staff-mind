@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff-mind - Цены блюд</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/quiz.css">
+    <link rel="stylesheet" href="styles/prices-quiz.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <span class="logo-text">Staff-mind</span>
+            </div>
+            <nav class="nav">
+                <a href="index.html" class="nav-link">Меню</a>
+                <a href="quiz.html" class="nav-link">Тестирование</a>
+                <a href="service-questions.html" class="nav-link">Сервис</a>
+                <a href="prices-quiz.html" class="nav-link active">Цены</a>
+                <a href="profile.html" class="nav-link">Профиль</a>
+            </nav>
+            <div class="auth-section">
+                <button id="loginBtn" class="btn btn-outline">Войти</button>
+                <button id="registerBtn" class="btn btn-primary">Регистрация</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <div class="quiz-container">
+                <div class="quiz-header">
+    <h1 class="section-title">Знание цен блюд</h1>
+    <div class="quiz-info">
+        <div id="questionsGrid" class="questions-grid"></div>
+        <div class="timer-display" id="timerDisplay">00:00</div>
+    </div>
+</div>
+
+                <div class="question-navigation">
+                    <div class="nav-buttons">
+                        <button id="prevBtn" class="btn btn-outline nav-btn" disabled>← Назад</button>
+                        <button id="nextBtn" class="btn btn-primary nav-btn">Следующий →</button>
+                    </div>
+                    <button id="completeBtn" class="btn btn-secondary complete-btn">Завершить тест</button>
+                </div>
+
+                <div class="question-card" id="questionCard">
+    <div class="question-content">
+        <div class="question-text">
+            <p id="questionText"></p>
+        </div>
+        
+        <div class="price-input-section">
+            <label for="priceInput">Введите цену в рублях:</label>
+            <div class="price-input-container">
+                <input type="number" id="priceInput" min="0" step="10" placeholder="Например: 450">
+                <span class="currency">₽</span>
+            </div>
+            <button id="submitPrice" class="btn btn-primary">Проверить</button>
+        </div>
+        
+        <div class="answer-feedback" id="answerFeedback"></div>
+        
+        <div class="price-hint" id="priceHint">
+            <p>💡 Допускается погрешность ±50 рублей</p>
+        </div>
+    </div>
+</div>
+            </div>
+        </div>
+    </main>
+
+    <div id="authModal" class="modal">
+        <div class="modal-content auth-modal">
+            <span class="close">&times;</span>
+            <div class="auth-tabs">
+                <button class="tab-btn active" data-tab="login">Вход</button>
+                <button class="tab-btn" data-tab="register">Регистрация</button>
+            </div>
+            
+            <div id="loginTab" class="auth-tab-content active">
+                <form id="loginForm" class="auth-form">
+                    <div class="form-group">
+                        <label for="loginEmail">Email</label>
+                        <input type="email" id="loginEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Пароль</label>
+                        <input type="password" id="loginPassword" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Войти</button>
+                </form>
+            </div>
+            
+            <div id="registerTab" class="auth-tab-content">
+                <form id="registerForm" class="auth-form">
+                    <div class="form-group">
+                        <label for="registerName">Имя</label>
+                        <input type="text" id="registerName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerEmail">Email</label>
+                        <input type="email" id="registerEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPassword">Пароль</label>
+                        <input type="password" id="registerPassword" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Зарегистрироваться</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="scripts/main.js"></script>
+    <script src="scripts/auth.js"></script>
+    <script src="scripts/prices-quiz.js"></script>
+</body>
+</html>

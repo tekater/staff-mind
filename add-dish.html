@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <title>Staff-mind - Добавить блюдо</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/add-dish.css"> 
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <span class="logo-text">Staff-mind</span>
+            </div>
+            <nav class="nav">
+                <a href="index.html" class="nav-link active">Меню</a>
+                <a href="quiz.html" class="nav-link">Тестирование</a>
+                <a href="service-questions.html" class="nav-link">Сервис</a>
+                <a href="prices-quiz.html" class="nav-link">Цены</a>
+                <a href="profile.html" class="nav-link">Профиль</a>
+            </nav>
+            <div class="auth-section">
+                <button id="loginBtn" class="btn btn-outline">Войти</button>
+                <button id="registerBtn" class="btn btn-primary">Регистрация</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <div class="add-dish-container">
+                <h1 class="section-title">Добавить новое блюдо</h1>
+                
+                <form id="dishForm" class="dish-form">
+                    <div class="form-section">
+                        <h2>Основная информация</h2>
+                        
+                        <div class="form-group">
+                            <label for="dishTitle">Название блюда *</label>
+                            <input type="text" id="dishTitle" name="title" required class="form-control"> 
+                        </div>
+
+                        <div class="form-group">
+                            <label for="dishPrice">Цена (₽) *</label>
+                            <input type="number" id="dishPrice" name="price" step="0.01" min="0" required class="form-control">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="dishPortions">Граммовка/Порции *</label>
+                            <input type="text" id="dishPortions" name="portions" required class="form-control" placeholder="Например: 350 г, 30 см">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="dishRestaurant">Ресторан *</label>
+                            <select id="dishRestaurant" name="restaurant" required class="form-control"> 
+                                <option value="">Выберите ресторан</option> 
+                                <option value="NuaSmoke">NuaSmoke</option>
+                                <option value="Hookah">Hookah</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h2>Категория</h2>
+                        
+                        <div class="form-group">
+                            <label for="dishCategory">Категория блюда *</label>
+                            <div class="category-select-group">
+                                <select id="dishCategory" name="category_id" required class="form-control"> 
+                                    <option value="">Выберите категорию</option>
+                                </select>
+                                <button type="button" id="addCategoryBtn" class="btn btn-outline">+ Новая</button> 
+                            </div>
+                        </div>
+
+                        <div id="newCategorySection" style="display: none;">
+                            <div class="form-group">
+                                <label for="newCategoryName">Название новой категории *</label>
+                                <input type="text" id="newCategoryName" class="form-control" placeholder="Введите название категории"> 
+                                <button type="button" id="saveNewCategoryBtn" class="btn btn-primary">Сохранить категорию</button> 
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h2>Ингредиенты *</h2>
+                        
+                        <div class="ingredients-input-group">
+                            <label>Добавьте ингредиенты:</label>
+                            <div class="ingredient-search">
+                                <input type="text" id="ingredientSearch" placeholder="Введите название ингредиента..." class="form-control"> 
+                                <div id="ingredientSuggestions" class="ingredient-suggestions"></div> 
+                            </div>
+                            <button type="button" id="addNewIngredientBtn" class="btn btn-outline">+ Создать новый</button> 
+                        </div>
+
+                        <div id="selectedIngredients" class="selected-ingredients">
+                            <p>Выбранные ингредиенты:</p>
+                            <div id="ingredientsList" class="ingredients-chips">
+                            </div>
+                        </div>
+
+                        <div id="newIngredientSection" style="display: none;">
+                            <div class="form-group">
+                                <label for="newIngredientName">Новый ингредиент *</label>
+                                <div class="new-ingredient-input">
+                                    <input type="text" id="newIngredientName" class="form-control" placeholder="Введите название нового ингредиента"> 
+                                    <button type="button" id="saveNewIngredientBtn" class="btn btn-primary">Добавить</button> 
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" onclick="window.history.back()" class="btn btn-outline">Отмена</button> 
+                        <button type="submit" class="btn btn-primary">Сохранить блюдо</button> 
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <div id="authModal" class="modal">
+        <div class="modal-content auth-modal">
+            <span class="close">&times;</span> 
+            <div class="auth-tabs">
+                <button class="tab-btn active" data-tab="login">Вход</button> 
+                <button class="tab-btn" data-tab="register">Регистрация</button> 
+            </div>
+            
+            <div id="loginTab" class="auth-tab-content active">
+                <form id="loginForm" class="auth-form">
+                    <div class="form-group">
+                        <label for="loginEmail">Email</label>
+                        <input type="email" id="loginEmail" required class="form-control"> 
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Пароль</label>
+                        <input type="password" id="loginPassword" required class="form-control"> 
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Войти</button> 
+                </form>
+            </div>
+            
+            <div id="registerTab" class="auth-tab-content">
+                <form id="registerForm" class="auth-form">
+                    <div class="form-group">
+                        <label for="registerName">Имя</label>
+                        <input type="text" id="registerName" required class="form-control"> 
+                    </div>
+                    <div class="form-group">
+                        <label for="registerEmail">Email</label>
+                        <input type="email" id="registerEmail" required class="form-control"> 
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPassword">Пароль</label>
+                        <input type="password" id="registerPassword" required class="form-control"> 
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Зарегистрироваться</button> 
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="scripts/main.js"></script>
+    <script src="scripts/auth.js"></script>
+    <script src="scripts/api.js"></script>
+    <script src="scripts/add-dish.js"></script> 
+</body>
+</html>

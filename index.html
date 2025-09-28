@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff-mind - Главная</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/menu.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <span class="logo-text">Staff-mind</span>
+            </div>
+            <nav class="nav">
+                <a href="index.html" class="nav-link active">Меню</a>
+                <a href="quiz.html" class="nav-link">Тестирование</a>
+                <a href="service-questions.html" class="nav-link">Сервис</a>
+                <a href="prices-quiz.html" class="nav-link">Цены</a>
+                <a href="profile.html" class="nav-link">Профиль</a>
+            </nav>
+            <div class="auth-section">
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <section class="filters-section">
+            <div class="container">
+                <div class="filters">
+                    <div class="filter-group">
+                        <label for="restaurantFilter">Ресторан:</label>
+                        <select id="restaurantFilter" class="filter-select">
+                            <option value="all" selected>Все рестораны</option>
+                            <option value="NuaSmoke">NuaSmoke</option>
+                            <option value="Hookah">Hookah</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Категории:</label>
+                        <div id="categoriesFilter" class="categories-filter">
+                        </div>
+                    </div>
+                    <div class="admin-buttons">
+    <button id="addDishBtn" class="btn btn-primary" style="display:none;">+ Добавить блюдо</button>
+    <button id="exportBtn" class="btn btn-outline" style="display:none;">Экспорт</button>
+    <button id="importBtn" class="btn btn-outline" style="display:none;">Импорт</button>
+    <button id="downloadTemplateBtn" class="btn btn-outline" style="display:none;">Шаблон</button>
+</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="menu-section">
+            <div class="container">
+                <h1 class="section-title">Наше меню</h1>
+                <div id="dishesGrid" class="dishes-grid">
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="authModal" class="modal">
+        <div class="modal-content auth-modal">
+            <span class="close">&times;</span>
+            <div class="auth-tabs">
+                <button class="tab-btn active" data-tab="login">Вход</button>
+                <button class="tab-btn" data-tab="register">Регистрация</button>
+            </div>
+            
+            <div id="loginTab" class="auth-tab-content active">
+                <form id="loginForm" class="auth-form">
+                    <div class="form-group">
+                        <label for="loginEmail">Email</label>
+                        <input type="email" id="loginEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Пароль</label>
+                        <input type="password" id="loginPassword" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Войти</button>
+                </form>
+            </div>
+            
+            <div id="registerTab" class="auth-tab-content">
+                <form id="registerForm" class="auth-form">
+                    <div class="form-group">
+                        <label for="registerName">Имя</label>
+                        <input type="text" id="registerName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerEmail">Email</label>
+                        <input type="email" id="registerEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPassword">Пароль</label>
+                        <input type="password" id="registerPassword" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Зарегистрироваться</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="scripts/main.js"></script>
+    <script src="scripts/auth.js"></script>
+    <script src="scripts/api.js"></script>
+    <script src="scripts/menu.js"></script>
+</body>
+</html>
